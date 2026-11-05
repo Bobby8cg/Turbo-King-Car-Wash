@@ -1,0 +1,218 @@
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS + BASE STYLES
+   Color values come from src/config/business.js and arrive as
+   --primary, --primary-dark, --white, --ink, --background,
+   --neutral, --accent and --accent-on-dark. Everything else in
+   the design system is defined here.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Type */
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --text-h1: clamp(2.8rem, 5vw, 4.2rem);
+  --text-h2: clamp(2rem, 3.5vw, 2.8rem);
+  --text-h3: 1.4rem;
+  --text-eyebrow: 0.8rem;
+
+  /* Spacing scale: use only these */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: var(--space-24);
+  --section-y: var(--space-96);
+  --nav-height: 72px;
+
+  /* Derived from the palette, so no new colors enter the system */
+  --ink-soft: color-mix(in srgb, var(--ink) 74%, var(--white));
+  --line: color-mix(in srgb, var(--ink) 12%, var(--white));
+  --on-dark-soft: color-mix(in srgb, var(--white) 80%, var(--ink));
+  --on-dark-line: color-mix(in srgb, var(--white) 20%, transparent);
+
+  /* Finish */
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --shadow-rest: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 8px 24px color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow-hover: 0 2px 4px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 16px 32px color-mix(in srgb, var(--ink) 12%, transparent);
+  --ease: 200ms ease;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-y: var(--space-64);
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --section-y: var(--space-48);
+    --text-h1: clamp(2.25rem, 11.5vw, 2.8rem);
+    --text-eyebrow: 0.875rem;
+    --nav-height: 64px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%; /* 18px body on desktop */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 639px) {
+  html {
+    font-size: 100%; /* 16px body on phones */
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  transition: color var(--ease);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 100;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Fade-up on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--space-16));
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
