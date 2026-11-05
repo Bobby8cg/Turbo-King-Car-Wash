@@ -63,7 +63,7 @@ export const business = {
 
   // ── Buscadores ─────────────────────────────────────────────
   seo: {
-    title: 'Turbo King Car Wash | Autolavado y detallado en Zapopan',
+    title: 'Turbo King Car Wash | Autolavado y detallado en Chapalita',
     description:
       'Autolavado y detallado en Av. Niño Obrero 766, Zapopan. Cuatro paquetes, desde lavado y aspirado hasta motor y chasis. Abierto los siete días.',
     language: 'es-MX',
