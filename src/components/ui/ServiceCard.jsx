@@ -1,7 +1,12 @@
+import { business } from '../../config/business.js'
+import Button from './Button.jsx'
+import { CrownIcon, WhatsappIcon } from './Icons.jsx'
 import Photo from './Photo.jsx'
-import { CrownIcon } from './Icons.jsx'
+import { whatsappLink } from './whatsappLink.js'
 
 export default function ServiceCard({ service, level }) {
+  const { links, cta, messages } = business
+
   return (
     <article className="service-card">
       <div className="service-card__media">
@@ -21,7 +26,17 @@ export default function ServiceCard({ service, level }) {
             ))}
           </span>
         </h3>
+        {service.price && <p className="service-card__price">{service.price}</p>}
         <p className="service-card__description">{service.description}</p>
+        {links.whatsapp && (
+          <Button
+            href={whatsappLink(links.whatsapp, messages.package.replace('{paquete}', service.name))}
+            variant="secondary"
+            icon={<WhatsappIcon />}
+          >
+            {cta.askPackage} {service.name}
+          </Button>
+        )}
       </div>
     </article>
   )

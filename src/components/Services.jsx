@@ -4,6 +4,7 @@ import { CheckIcon, WhatsappIcon } from './ui/Icons.jsx'
 import Reveal from './ui/Reveal.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 import ServiceCard from './ui/ServiceCard.jsx'
+import { whatsappLink } from './ui/whatsappLink.js'
 
 function CompareTable() {
   const { services, serviceFeatures, servicesSection: copy } = business
@@ -54,7 +55,7 @@ function CompareTable() {
 }
 
 export default function Services() {
-  const { services, servicesSection: copy, links, cta } = business
+  const { services, servicesSection: copy, links, cta, messages } = business
 
   return (
     <section id="servicios" className="section">
@@ -76,7 +77,7 @@ export default function Services() {
           <div className="services__help">
             <p>{copy.helpText}</p>
             {links.whatsapp && (
-              <Button href={links.whatsapp} variant="secondary" icon={<WhatsappIcon />}>
+              <Button href={whatsappLink(links.whatsapp, messages.general)} variant="secondary" icon={<WhatsappIcon />}>
                 {cta.whatsapp}
               </Button>
             )}

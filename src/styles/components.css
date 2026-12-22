@@ -450,7 +450,9 @@
 }
 
 .service-card__body {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: var(--space-8);
   padding: var(--space-24);
 }
@@ -489,7 +491,20 @@
 }
 
 .service-card__description {
+  margin-bottom: var(--space-8);
   color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.service-card__price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.service-card .btn {
+  margin-top: auto;
+  padding-inline: var(--space-8);
   font-size: 0.95rem;
 }
 
@@ -1112,6 +1127,61 @@
 @media (max-width: 639px) {
   .footer__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Action bar (phones and tablets) ────────────────────────── */
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .action-bar__item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 48px;
+    border-radius: var(--radius-s);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .action-bar__item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .action-bar__item--main,
+  .action-bar__item--main:hover {
+    flex: 1.4;
+    background: var(--primary);
+    color: var(--white);
+  }
+
+  /* Keeps the end of the page and focused elements clear of the bar. */
+  .footer {
+    padding-bottom: calc(var(--space-32) + 65px);
+  }
+
+  html {
+    scroll-padding-bottom: 65px;
   }
 }
 

@@ -4,9 +4,11 @@ import Button from './ui/Button.jsx'
 import { MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from './ui/Icons.jsx'
 import Reveal from './ui/Reveal.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
+import { whatsappLink } from './ui/whatsappLink.js'
 
-// There is no backend, so submitting sends nothing. It confirms on screen and
-// offers a link with the message already written, which the visitor sends.
+// There is no backend: submitting opens WhatsApp (or email) with the message
+// already written, and the visitor sends it from there. The confirmation keeps
+// a link in case the browser blocked the new tab.
 function ContactForm() {
   const { form, services, links, cta, contact } = business
   const [submitted, setSubmitted] = useState(false)
@@ -23,20 +25,21 @@ function ContactForm() {
     const data = new FormData(event.currentTarget)
     const message = [
       `${form.greeting} ${data.get('name')}.`,
-      `${form.phoneLabel}: ${data.get('phone')}`,
+      data.get('phone') && `${form.phoneLabel}: ${data.get('phone')}`,
       data.get('package') && `${form.packageLabel}: ${data.get('package')}`,
       data.get('message'),
     ]
       .filter(Boolean)
       .join('\n')
 
-    const text = encodeURIComponent(message)
     if (links.whatsapp) {
-      setSendLink(`${links.whatsapp}?text=${text}`)
-    } else if (links.email) {
-      setSendLink(`${links.email}?subject=${encodeURIComponent(form.emailSubject)}&body=${text}`)
+      const link = whatsappLink(links.whatsapp, message)
+      window.open(link, '_blank', 'noopener,noreferrer')
+      setSendLink(link)
     } else {
-      setSendLink('')
+      const link = `${links.email}?subject=${encodeURIComponent(form.emailSubject)}&body=${encodeURIComponent(message)}`
+      window.location.href = link
+      setSendLink(link)
     }
     setSubmitted(true)
   }
@@ -50,27 +53,30 @@ function ContactForm() {
           <label htmlFor="name">{form.nameLabel}</label>
           <input id="name" name="name" type="text" autoComplete="name" required />
         </div>
+        {/* WhatsApp already shows the visitor's number, so only email asks for it. */}
+        {!links.whatsapp && (
+          <div className="field">
+            <label htmlFor="phone">{form.phoneLabel}</label>
+            <input id="phone" name="phone" type="tel" autoComplete="tel" required />
+          </div>
+        )}
         <div className="field">
-          <label htmlFor="phone">{form.phoneLabel}</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" required />
+          <label htmlFor="package">{form.packageLabel}</label>
+          <select id="package" name="package" defaultValue="">
+            <option value="">{form.packagePlaceholder}</option>
+            {services.map((service) => (
+              <option key={service.name} value={service.name}>
+                {service.name}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
-      <div className="field">
-        <label htmlFor="package">{form.packageLabel}</label>
-        <select id="package" name="package" defaultValue="">
-          <option value="">{form.packagePlaceholder}</option>
-          {services.map((service) => (
-            <option key={service.name} value={service.name}>
-              {service.name}
-            </option>
-          ))}
-        </select>
       </div>
       <div className="field">
         <label htmlFor="message">{form.messageLabel}</label>
         <textarea id="message" name="message" placeholder={form.messagePlaceholder} />
       </div>
-      <Button type="submit">{form.submit}</Button>
+      <Button type="submit">{links.whatsapp ? form.submitWhatsapp : form.submitEmail}</Button>
       <div role="status">
         {submitted ? (
           <div className="contact-form__confirm" ref={confirmRef}>
@@ -101,7 +107,7 @@ function ContactForm() {
 }
 
 export default function Contact() {
-  const { contactSection: copy, address, hours, links, cta, contact } = business
+  const { contactSection: copy, address, hours, links, cta, contact, messages } = business
 
   return (
     <section id="contacto" className="section contact">
@@ -144,7 +150,11 @@ export default function Contact() {
                     </Button>
                   )}
                   {links.whatsapp && (
-                    <Button href={links.whatsapp} variant="secondary" icon={<WhatsappIcon />}>
+                    <Button
+                      href={whatsappLink(links.whatsapp, messages.general)}
+                      variant="secondary"
+                      icon={<WhatsappIcon />}
+                    >
                       {cta.whatsapp}
                     </Button>
                   )}
@@ -157,7 +167,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <ContactForm />
+            {(links.whatsapp || links.email) && <ContactForm />}
           </div>
         </Reveal>
       </div>

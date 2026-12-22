@@ -2,9 +2,10 @@ import { business } from '../config/business.js'
 import Button from './ui/Button.jsx'
 import { ClockIcon, PhoneIcon, PinIcon, WhatsappIcon } from './ui/Icons.jsx'
 import { photoSrcSet } from './ui/photoSrcSet.js'
+import { whatsappLink } from './ui/whatsappLink.js'
 
 export default function Hero() {
-  const { hero, cta, links, contact, hoursShort, shortAddress } = business
+  const { hero, cta, links, contact, hoursShort, shortAddress, messages } = business
 
   return (
     <section id="inicio" className="hero">
@@ -49,7 +50,12 @@ export default function Hero() {
               </a>
             )}
             {links.whatsapp && (
-              <a className="icon-line" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+              <a
+                className="icon-line"
+                href={whatsappLink(links.whatsapp, messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <WhatsappIcon />
                 {cta.whatsapp}
               </a>

@@ -12,6 +12,18 @@ function businessHead() {
     .join('')
   const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${business.colors.primary}"/><path d="M7 22 5.5 10.5l6 4.5L16 8l4.500 7 6-4.500L25 22Z" fill="${business.colors.white}"/></svg>`
 
+  // Tells Google this is a car wash, with its address, phone and hours.
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'AutoWash',
+    name: business.name,
+    description: business.seo.description,
+    address: business.address,
+    telephone: business.contact.phone || undefined,
+    openingHours: business.hoursForGoogle,
+    hasMap: business.links.directions,
+  }
+
   return {
     name: 'business-head',
     transformIndexHtml(html) {
@@ -50,6 +62,25 @@ function businessHead() {
               imagesizes: '100vw',
               fetchpriority: 'high',
             },
+            injectTo: 'head',
+          },
+          // Preview shown when the link is shared on WhatsApp or Facebook.
+          ...Object.entries({
+            'og:type': 'website',
+            'og:locale': business.seo.language.replace('-', '_'),
+            'og:site_name': business.name,
+            'og:title': business.seo.title,
+            'og:description': business.seo.description,
+            'og:image': business.hero.image,
+          }).map(([property, content]) => ({
+            tag: 'meta',
+            attrs: { property, content },
+            injectTo: 'head',
+          })),
+          {
+            tag: 'script',
+            attrs: { type: 'application/ld+json' },
+            children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
             injectTo: 'head',
           },
           { tag: 'style', children: `:root{${colorTokens}}`, injectTo: 'head-prepend' },

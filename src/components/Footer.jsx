@@ -1,10 +1,11 @@
 import { business } from '../config/business.js'
 import { CrownIcon } from './ui/Icons.jsx'
+import { whatsappLink } from './ui/whatsappLink.js'
 
 const currentYear = new Date().getFullYear()
 
 export default function Footer() {
-  const { name, wordmark, wordmarkSuffix, tagline, address, hours, links, contact, contactSection, footer } =
+  const { name, wordmark, wordmarkSuffix, tagline, address, hours, links, contact, contactSection, footer, messages } =
     business
 
   return (
@@ -47,7 +48,11 @@ export default function Footer() {
               )}
               {links.whatsapp && (
                 <li>
-                  <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={whatsappLink(links.whatsapp, messages.general)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     WhatsApp {contact.whatsappDisplay}
                   </a>
                 </li>

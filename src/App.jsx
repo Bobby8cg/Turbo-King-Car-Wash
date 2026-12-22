@@ -1,4 +1,5 @@
 import { business } from './config/business.js'
+import ActionBar from './components/ActionBar.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import Faq from './components/Faq.jsx'
@@ -26,6 +27,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ActionBar />
     </>
   )
 }

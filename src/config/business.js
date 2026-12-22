@@ -47,6 +47,8 @@ export const business = {
     { days: 'Lunes a sábado', time: '8am a 5pm' },
     { days: 'Domingo', time: '9am a 2pm' },
   ],
+  // El mismo horario, en el formato que lee Google. Si cambias uno, cambia los dos.
+  hoursForGoogle: ['Mo-Sa 08:00-17:00', 'Su 09:00-14:00'],
   hoursShort: 'Lunes a sábado de 8am a 5pm, domingo de 9am a 2pm',
 
   // ── Colores ────────────────────────────────────────────────
@@ -90,6 +92,15 @@ export const business = {
     whatsapp: 'WhatsApp',
     email: 'Correo',
     directions: 'Cómo llegar',
+    askPackage: 'Cotizar', // se completa con el nombre: "Cotizar King 2"
+    barLabel: 'Contacto rápido',
+  },
+
+  // Mensajes que ya aparecen escritos al abrir WhatsApp.
+  // {paquete} se reemplaza por el nombre del paquete.
+  messages: {
+    general: 'Hola, vi su sitio web y quiero información.',
+    package: 'Hola, vi su sitio web y me interesa el {paquete}. ¿Qué precio tiene para mi auto?',
   },
 
   // ── Portada ────────────────────────────────────────────────
@@ -114,9 +125,12 @@ export const business = {
   },
 
   // Cada paquete muestra una foto de lo que agrega.
+  // Para mostrar el precio, escríbelo en price (por ejemplo, 'Desde $000').
+  // Mientras esté vacío, no aparece.
   services: [
     {
       name: 'King 1',
+      price: '',
       adds: 'La base',
       description: 'Tu auto limpio por fuera y por dentro: lavado, aspirado y Armor All exterior.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior'],
@@ -125,6 +139,7 @@ export const business = {
     },
     {
       name: 'King 2',
+      price: '',
       adds: '+ Tolvas',
       description: 'Todo lo del King 1, más las tolvas, donde se junta el lodo y la tierra.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas'],
@@ -133,6 +148,7 @@ export const business = {
     },
     {
       name: 'King 3',
+      price: '',
       adds: '+ Motor',
       description: 'Todo lo del King 2, y el motor también queda limpio.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor'],
@@ -141,6 +157,7 @@ export const business = {
     },
     {
       name: 'King 4',
+      price: '',
       adds: '+ Chasis',
       description: 'De arriba a abajo: todo lo del King 3, más el chasis.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor', 'Chasis'],
@@ -232,8 +249,8 @@ export const business = {
     contactLabel: 'Llámanos o escríbenos',
   },
 
-  // El sitio no tiene servidor: el formulario no envía nada por su cuenta.
-  // Al enviarlo, confirma en pantalla y ofrece mandar el mensaje ya escrito.
+  // El sitio no tiene servidor: el formulario abre WhatsApp (o el correo, si
+  // no hay WhatsApp) con el mensaje ya escrito, y la persona lo envía desde ahí.
   form: {
     title: 'Mándanos un mensaje',
     nameLabel: 'Nombre',
@@ -242,12 +259,13 @@ export const business = {
     packagePlaceholder: 'Todavía no lo sé',
     messageLabel: 'Mensaje',
     messagePlaceholder: '¿En qué te podemos ayudar?',
-    submit: 'Preparar mi mensaje',
-    note: 'Aún no se envía: en el siguiente paso eliges cómo mandárnoslo.',
-    confirmTitle: 'Tu mensaje está listo, pero todavía no nos llega.',
-    confirmText: 'Este sitio no lo envía por su cuenta. Mándalo con el botón de abajo o, si prefieres, llámanos.',
-    sendWhatsapp: 'Enviar por WhatsApp',
-    sendEmail: 'Enviar por correo',
+    submitWhatsapp: 'Continuar en WhatsApp',
+    submitEmail: 'Continuar en el correo',
+    note: 'Se abre con tu mensaje ya escrito. Solo falta que lo envíes.',
+    confirmTitle: 'Falta un paso: envía el mensaje que te abrimos.',
+    confirmText: 'Nos llega hasta que lo envíes. Si no se abrió nada, usa el botón de abajo o llámanos.',
+    sendWhatsapp: 'Abrir WhatsApp',
+    sendEmail: 'Abrir el correo',
     greeting: 'Hola, soy',
     emailSubject: 'Mensaje desde el sitio web',
   },
