@@ -10,7 +10,7 @@ export default function ActionBar() {
     <nav className="action-bar" aria-label={cta.barLabel}>
       {links.whatsapp && (
         <a
-          className="action-bar__item action-bar__item--main"
+          className="action-bar__item"
           href={whatsappLink(links.whatsapp, messages.general)}
           target="_blank"
           rel="noopener noreferrer"
