@@ -1,20 +1,22 @@
 import { business } from '../config/business.js'
 import Button from './ui/Button.jsx'
+import HeroVideo from './ui/HeroVideo.jsx'
 import { ClockIcon, PhoneIcon, PinIcon, WhatsappIcon } from './ui/Icons.jsx'
-import { photoSrcSet } from './ui/photoSrcSet.js'
+import { whatsappLink } from './ui/whatsappLink.js'
 
 export default function Hero() {
-  const { hero, cta, links, contact, hoursShort, shortAddress } = business
+  const { hero, cta, links, contact, hoursShort, shortAddress, messages } = business
 
   return (
     <section id="inicio" className="hero">
-      <img
-        className="hero__image"
-        src={hero.image}
-        srcSet={photoSrcSet(hero.image)}
-        sizes="100vw"
-        alt={hero.imageAlt}
-        fetchPriority="high"
+      <picture>
+        <source media="(max-width: 767px)" srcSet={hero.imageMobile} />
+        <img className="hero__image" src={hero.image} alt={hero.imageAlt} fetchPriority="high" />
+      </picture>
+      <HeroVideo
+        video={hero.video}
+        videoMobile={hero.videoMobile}
+        labels={{ pause: hero.pauseVideo, play: hero.playVideo }}
       />
       <div className="hero__overlay" />
 
@@ -49,7 +51,12 @@ export default function Hero() {
               </a>
             )}
             {links.whatsapp && (
-              <a className="icon-line" href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+              <a
+                className="icon-line"
+                href={whatsappLink(links.whatsapp, messages.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <WhatsappIcon />
                 {cta.whatsapp}
               </a>

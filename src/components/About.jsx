@@ -10,7 +10,7 @@ export default function About() {
     <section id="nosotros" className="section about">
       <div className="container">
         <Reveal className="about__grid">
-          <Photo src={about.image} alt={about.imageAlt} sizes="(max-width: 899px) 100vw, 640px" />
+          <Photo src={about.image} alt={about.imageAlt} />
           <div className="about__text">
             <p className="eyebrow">{about.eyebrow}</p>
             <h2>{about.title}</h2>

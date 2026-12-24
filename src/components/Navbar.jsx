@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { business } from '../config/business.js'
 import Button from './ui/Button.jsx'
-import { CloseIcon, CrownIcon, MenuIcon } from './ui/Icons.jsx'
+import { CloseIcon, MenuIcon } from './ui/Icons.jsx'
+import Logo from './ui/Logo.jsx'
 
 export default function Navbar() {
-  const { nav, cta, links, wordmark, wordmarkSuffix } = business
+  const { nav, cta, links } = business
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(null)
@@ -35,12 +36,7 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container nav__bar">
-        <a className="wordmark" href="#inicio" onClick={close}>
-          <CrownIcon />
-          <span>
-            {wordmark} <span className="wordmark__suffix">{wordmarkSuffix}</span>
-          </span>
-        </a>
+        <Logo onClick={close} />
 
         <nav className="nav__links">
           {nav.links.map((link) => (
