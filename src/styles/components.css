@@ -63,7 +63,7 @@
 
 .btn--on-dark:focus-visible,
 .hero :focus-visible,
-.why :focus-visible,
+.waiting :focus-visible,
 .footer :focus-visible {
   outline-color: var(--white);
 }
@@ -111,32 +111,14 @@
   height: var(--nav-height);
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  white-space: nowrap;
+.logo {
+  display: block;
+  flex: none;
 }
 
-.wordmark:hover {
-  color: var(--primary);
-}
-
-.wordmark svg {
-  width: 24px;
-  height: 24px;
-  color: var(--primary);
-}
-
-.wordmark__suffix {
-  color: var(--ink-soft);
-  font-weight: 400;
+.logo img {
+  width: auto;
+  height: 56px;
 }
 
 .nav__links {
@@ -267,6 +249,38 @@
   object-position: 75% center;
 }
 
+.hero__video {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.hero__video.is-ready {
+  opacity: 1;
+}
+
+.hero__toggle {
+  position: absolute;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--on-dark-line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.hero__toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
 .hero__overlay {
   position: absolute;
   inset: 0;
@@ -359,8 +373,8 @@
   margin-top: var(--space-4);
 }
 
-/* Text spans most of the width here, so the crop stays on the black body of the
-   car (tail lights and exhausts). It is dark enough for a lighter overlay. */
+/* Text spans the full width here, so the overlay is even from side to side, and
+   darkest at the top, where the building's sign sits behind the headline. */
 @media (max-width: 1023px) {
   .hero__image {
     object-position: 45% center;
@@ -369,8 +383,8 @@
   .hero__overlay {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--ink) 80%, transparent) 0%,
-      color-mix(in srgb, var(--ink) 70%, transparent) 55%,
+      color-mix(in srgb, var(--ink) 90%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 74%, transparent) 60%,
       color-mix(in srgb, var(--ink) 82%, transparent) 100%
     );
   }
@@ -583,6 +597,31 @@
   color: var(--white);
 }
 
+.compare__price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare__table .compare__subheading {
+  padding-top: var(--space-24);
+  color: var(--ink-soft);
+}
+
+.compare__note {
+  margin-top: var(--space-16);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.detailing {
+  background: var(--white);
+}
+
+.detailing .compare {
+  margin-top: 0;
+  border: 1px solid var(--line);
+}
+
 .compare__none {
   display: inline-block;
   width: var(--space-16);
@@ -631,6 +670,10 @@
 
   .compare__table thead th {
     font-size: 0.9rem;
+  }
+
+  .detailing .compare__table thead th {
+    font-size: 0.8rem;
   }
 
   .compare__mark {
@@ -703,17 +746,21 @@
   }
 }
 
-/* ── Why choose us ──────────────────────────────────────────── */
-.why {
+/* ── Waiting time ────────────────────────────────────────────── */
+.waiting {
   background: var(--ink);
   color: var(--white);
 }
 
-.why .eyebrow {
+.waiting .heading__text {
+  color: var(--on-dark-soft);
+}
+
+.waiting .eyebrow {
   color: var(--accent-on-dark);
 }
 
-.why__grid {
+.waiting__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-32);
@@ -722,7 +769,7 @@
   list-style: none;
 }
 
-.why__point {
+.waiting__point {
   display: grid;
   align-content: start;
   gap: var(--space-8);
@@ -730,31 +777,24 @@
   border-top: 1px solid var(--on-dark-line);
 }
 
-.why__number {
-  color: var(--accent-on-dark);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.why__point h3 {
+.waiting__point h3 {
   font-size: 1.2rem;
   line-height: 1.25;
 }
 
-.why__point p {
+.waiting__point p {
   color: var(--on-dark-soft);
   font-size: 0.95rem;
 }
 
 @media (max-width: 1023px) {
-  .why__grid {
+  .waiting__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 639px) {
-  .why__grid {
+  .waiting__grid {
     grid-template-columns: 1fr;
     gap: var(--space-24);
   }
@@ -762,26 +802,43 @@
 
 /* ── Testimonials ───────────────────────────────────────────── */
 .testimonials {
-  background: var(--white);
+  background: var(--background);
 }
 
 .testimonials__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: var(--space-24);
+}
+
+.testimonials__more {
+  margin-top: var(--space-32);
+}
+
+.quote__stars {
+  display: flex;
+  color: var(--accent-on-dark);
+}
+
+.quote__stars svg {
+  width: 20px;
+  height: 20px;
 }
 
 .quote {
   display: grid;
+  align-content: start;
   gap: var(--space-16);
   margin: 0;
   padding: var(--space-32);
   border-radius: var(--radius-m);
-  background: var(--background);
+  background: var(--white);
+  box-shadow: var(--shadow-rest);
 }
 
 .quote blockquote {
   margin: 0;
+  white-space: pre-line;
 }
 
 .quote figcaption {
@@ -1048,16 +1105,12 @@
   gap: var(--space-48);
 }
 
-.footer .wordmark {
-  color: var(--white);
+.footer .logo {
+  display: inline-block;
 }
 
-.footer .wordmark svg {
-  color: var(--accent-on-dark);
-}
-
-.footer .wordmark__suffix {
-  color: var(--on-dark-soft);
+.footer .logo img {
+  height: 96px;
 }
 
 .footer__tagline {
@@ -1099,10 +1152,6 @@
   .footer__tagline a {
     display: inline-block;
     padding-block: var(--space-8);
-  }
-
-  .wordmark {
-    min-height: 44px;
   }
 }
 
@@ -1190,8 +1239,7 @@
 @media (max-width: 639px) {
   .hero__trust,
   .service-card__description,
-  .why__number,
-  .why__point p,
+  .waiting__point p,
   .field label,
   .contact-form__note,
   .footer,

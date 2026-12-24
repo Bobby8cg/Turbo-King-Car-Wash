@@ -78,3 +78,21 @@ export const PlusIcon = () => (
     <path d="M12 5v14M5 12h14" />
   </Svg>
 )
+
+export const PauseIcon = () => (
+  <Svg>
+    <path d="M9 6v12M15 6v12" />
+  </Svg>
+)
+
+export const PlayIcon = () => (
+  <Svg filled>
+    <path d="M8 5.500v13l10.500-6.500Z" />
+  </Svg>
+)
+
+export const StarIcon = () => (
+  <Svg filled>
+    <path d="m12 2.500 2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8Z" />
+  </Svg>
+)

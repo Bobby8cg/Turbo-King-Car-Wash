@@ -1,11 +1,11 @@
 import { business } from '../config/business.js'
-import { CrownIcon } from './ui/Icons.jsx'
+import Logo from './ui/Logo.jsx'
 import { whatsappLink } from './ui/whatsappLink.js'
 
 const currentYear = new Date().getFullYear()
 
 export default function Footer() {
-  const { name, wordmark, wordmarkSuffix, tagline, address, hours, links, contact, contactSection, footer, messages } =
+  const { name, tagline, address, hours, links, contact, contactSection, footer, messages } =
     business
 
   return (
@@ -13,12 +13,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <a className="wordmark" href="#inicio">
-              <CrownIcon />
-              <span>
-                {wordmark} <span className="wordmark__suffix">{wordmarkSuffix}</span>
-              </span>
-            </a>
+            <Logo />
             <p className="footer__tagline">{tagline}</p>
             <p className="footer__tagline">
               <a href={links.directions} target="_blank" rel="noopener noreferrer">

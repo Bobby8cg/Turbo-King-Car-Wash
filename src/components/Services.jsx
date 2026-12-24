@@ -4,10 +4,11 @@ import { CheckIcon, WhatsappIcon } from './ui/Icons.jsx'
 import Reveal from './ui/Reveal.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 import ServiceCard from './ui/ServiceCard.jsx'
+import { formatPrice } from './ui/formatPrice.js'
 import { whatsappLink } from './ui/whatsappLink.js'
 
 function CompareTable() {
-  const { services, serviceFeatures, servicesSection: copy } = business
+  const { services, serviceFeatures, vehicleTypes, servicesSection: copy } = business
   // The first package that includes a feature is where that feature is "new".
   const firstWith = (feature) => services.findIndex((s) => s.includes.includes(feature))
 
@@ -48,8 +49,24 @@ function CompareTable() {
               })}
             </tr>
           ))}
+          <tr>
+            <th scope="colgroup" colSpan={services.length + 1} className="compare__subheading">
+              {copy.priceHeading}
+            </th>
+          </tr>
+          {vehicleTypes.map((type, index) => (
+            <tr key={type}>
+              <th scope="row">{type}</th>
+              {services.map((service) => (
+                <td key={service.name} className="compare__price">
+                  {formatPrice(service.prices[index])}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
+      <p className="compare__note">{copy.note}</p>
     </div>
   )
 }

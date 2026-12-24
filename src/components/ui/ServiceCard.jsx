@@ -2,10 +2,11 @@ import { business } from '../../config/business.js'
 import Button from './Button.jsx'
 import { CrownIcon, WhatsappIcon } from './Icons.jsx'
 import Photo from './Photo.jsx'
+import { formatPrice } from './formatPrice.js'
 import { whatsappLink } from './whatsappLink.js'
 
 export default function ServiceCard({ service, level }) {
-  const { links, cta, messages } = business
+  const { links, cta, messages, servicesSection } = business
 
   return (
     <article className="service-card">
@@ -26,7 +27,9 @@ export default function ServiceCard({ service, level }) {
             ))}
           </span>
         </h3>
-        {service.price && <p className="service-card__price">{service.price}</p>}
+        <p className="service-card__price">
+          {servicesSection.from} {formatPrice(Math.min(...service.prices))}
+        </p>
         <p className="service-card__description">{service.description}</p>
         {links.whatsapp && (
           <Button
