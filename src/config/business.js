@@ -10,9 +10,6 @@
 //     desaparece del sitio sin dejar huecos.
 // ─────────────────────────────────────────────────────────────
 
-const unsplash = (id, width = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`
-
 // ── Datos de contacto ────────────────────────────────────────
 const phone = '+523331213452'
 const phoneDisplay = '33 3121 3452'
@@ -129,10 +126,10 @@ export const business = {
     eyebrow: 'Servicios',
     title: 'Cuatro paquetes, con precio a la vista',
     text: 'Todos incluyen lavado, aspirado y Armor All exterior. De ahí vas agregando tolvas, motor y chasis.',
-    compareTitle: 'Qué incluye y cuánto cuesta cada King',
-    from: 'Desde',
-    priceHeading: 'Precio según tu vehículo',
-    compareFeatureHeading: 'Servicio',
+    image: '/media/king-1.jpg',
+    imageAlt: 'Trabajador de Turbo King limpiando la llanta de una camioneta blanca',
+    packageHeading: 'Paquete',
+    includesHeading: 'Qué incluye',
     included: 'Incluido',
     notIncluded: 'No incluido',
     note: 'El servicio de motor es bajo responsabilidad del cliente.',
@@ -142,48 +139,36 @@ export const business = {
   // Tamaños de vehículo, en el orden en que van todos los precios.
   vehicleTypes: ['Auto', 'Pick-up o SUV de 2 filas', 'King cab, minivan o SUV de 3 filas'],
 
-  // Cada paquete muestra una foto de lo que agrega.
+  // Los paquetes, con los colores del tablero del local.
   // Los precios van en el orden de vehicleTypes, sin signo de pesos ni comas.
   services: [
     {
       name: 'King 1',
+      color: '#00478E',
       prices: [145, 155, 165],
-      adds: 'La base',
-      description: 'Tu auto limpio por fuera y por dentro: lavado, aspirado y Armor All exterior.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior'],
-      image: '/media/king-1.jpg',
-      imageAlt: 'Trabajador de Turbo King limpiando la llanta de una camioneta blanca',
     },
     {
       name: 'King 2',
+      color: '#3F7D1E',
       prices: [165, 170, 185],
-      adds: '+ Tolvas',
-      description: 'Todo lo del King 1, más las tolvas, donde se junta el lodo y la tierra.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas'],
-      image: '/media/king-2.jpg',
-      imageAlt: 'Acercamiento a la llanta y la tolva de una camioneta durante la limpieza',
     },
     {
       name: 'King 3',
+      color: '#0B6BB8',
       prices: [450, 550, 600],
-      adds: '+ Motor',
-      description: 'Todo lo del King 2, y el motor también queda limpio.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor'],
-      image: unsplash('1486262715619-67b85e0b08d3', 800),
-      imageAlt: 'Acercamiento a las poleas y bandas de un motor',
     },
     {
       name: 'King 4',
+      color: '#C2410C',
       prices: [600, 700, 800],
-      adds: '+ Chasis',
-      description: 'De arriba a abajo: todo lo del King 3, más el chasis.',
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor', 'Chasis'],
-      image: unsplash('1769218401807-5495675a2eb1', 800),
-      imageAlt: 'Vista desde abajo de la suspensión y el eje de un auto',
     },
   ],
 
-  // Filas de la tabla comparativa, en orden.
+  // Todo lo que puede incluir un paquete, en orden.
   serviceFeatures: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor', 'Chasis'],
 
   // ── Detallado ──────────────────────────────────────────────
