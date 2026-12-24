@@ -135,7 +135,7 @@ export const business = {
     compareFeatureHeading: 'Servicio',
     included: 'Incluido',
     notIncluded: 'No incluido',
-    note: 'El servicio de motor es bajo responsabilidad del cliente.',
+    note: 'Precios con IVA incluido. El servicio de motor es bajo responsabilidad del cliente.',
     helpText: '¿No sabes cuál te conviene? Escríbenos y te ayudamos a elegir.',
   },
 
