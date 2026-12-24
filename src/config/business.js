@@ -46,12 +46,12 @@ export const business = {
   ],
   // El mismo horario, en el formato que lee Google. Si cambias uno, cambia los dos.
   hoursForGoogle: ['Mo-Sa 08:00-17:00', 'Su 09:00-14:00'],
-  hoursShort: 'Lunes a sábado de 8am a 5pm, domingo de 9am a 2pm',
 
   // ── Colores ────────────────────────────────────────────────
   colors: {
     primary: '#0F4FC9', // azul de botones y enlaces
     primaryDark: '#0B3C9B', // azul al pasar el cursor
+    brand: '#00478E', // azul del letrero, fondo de la portada
     white: '#FFFFFF',
     ink: '#0C1B2E', // casi negro, para textos y fondos oscuros
     background: '#F7F9FC', // blanco suave de fondo
@@ -88,7 +88,6 @@ export const business = {
   // Botones principales
   cta: {
     primary: 'Visítanos',
-    secondary: 'Ver servicios',
     call: 'Llamar',
     whatsapp: 'WhatsApp',
     email: 'Correo',
@@ -110,8 +109,8 @@ export const business = {
   hero: {
     eyebrow: 'Autolavado en Zapopan',
     title: 'Limpio hasta donde no se ve.',
-    text: 'Lavado desde $145, motor, chasis y detallado en Jardín de San Ignacio. Déjanos tu auto y sigue con tu día.',
-    // La foto se ve mientras carga el video. Las versiones "movil" son verticales.
+    text: 'Av. Niño Obrero 766. Lavado desde $145.',
+    // La foto se ve mientras carga el video. Las versiones "movil" van recortadas al letrero.
     image: '/media/hero.jpg',
     imageMobile: '/media/hero-movil.jpg',
     imageAlt: 'Autos en servicio en Turbo King',
@@ -132,6 +131,7 @@ export const business = {
     includesHeading: 'Qué incluye',
     included: 'Incluido',
     notIncluded: 'No incluido',
+    vehicleQuestion: '¿Qué vehículo traes?',
     note: 'El servicio de motor es bajo responsabilidad del cliente.',
     helpText: '¿No sabes cuál te conviene? Escríbenos y te ayudamos a elegir.',
   },
@@ -141,27 +141,32 @@ export const business = {
 
   // Los paquetes, con los colores del tablero del local.
   // Los precios van en el orden de vehicleTypes, sin signo de pesos ni comas.
+  // "summary" es la línea corta del celular. Si cambias "includes", revísala también.
   services: [
     {
       name: 'King 1',
+      summary: 'Lavado, aspirado y Armor All exterior',
       color: '#00478E',
       prices: [145, 155, 165],
       includes: ['Lavado', 'Aspirado', 'Armor All exterior'],
     },
     {
       name: 'King 2',
+      summary: 'Lo del King 1, más tolvas',
       color: '#3F7D1E',
       prices: [165, 170, 185],
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas'],
     },
     {
       name: 'King 3',
+      summary: 'Lo del King 2, más motor',
       color: '#0B6BB8',
       prices: [450, 550, 600],
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor'],
     },
     {
       name: 'King 4',
+      summary: 'Lo del King 3, más chasis',
       color: '#C2410C',
       prices: [600, 700, 800],
       includes: ['Lavado', 'Aspirado', 'Armor All exterior', 'Tolvas', 'Motor', 'Chasis'],

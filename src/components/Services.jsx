@@ -2,6 +2,7 @@ import { business } from '../config/business.js'
 import Button from './ui/Button.jsx'
 import { CheckIcon, CrownIcon, WhatsappIcon } from './ui/Icons.jsx'
 import Photo from './ui/Photo.jsx'
+import PriceBoard from './ui/PriceBoard.jsx'
 import Reveal from './ui/Reveal.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 import { formatPrice } from './ui/formatPrice.js'
@@ -68,8 +69,10 @@ export default function Services() {
         </Reveal>
 
         <Reveal>
+          {/* Below 1200px the table gives way to the price board. CSS shows only one. */}
+          <PriceBoard />
           <div className="packages">
-            {/* Each package repeats these labels for screen readers and on phones. */}
+            {/* Each package repeats these labels for screen readers. */}
             <div className="packages__head" aria-hidden="true">
               <span>{copy.packageHeading}</span>
               <span>{copy.includesHeading}</span>

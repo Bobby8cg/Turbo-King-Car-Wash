@@ -49,19 +49,16 @@
   color: var(--primary);
 }
 
-.btn--on-dark {
-  border-color: color-mix(in srgb, var(--white) 55%, transparent);
-  background: transparent;
-  color: var(--white);
+.btn--accent {
+  background: var(--accent-on-dark);
+  color: var(--ink);
 }
 
-.btn--on-dark:hover {
-  border-color: var(--white);
+.btn--accent:hover {
   background: var(--white);
   color: var(--ink);
 }
 
-.btn--on-dark:focus-visible,
 .hero :focus-visible,
 .waiting :focus-visible,
 .footer :focus-visible {
@@ -230,14 +227,19 @@
 }
 
 /* ── Hero ───────────────────────────────────────────────────── */
+/* The shop's facade, with the blue of its sign carried into the panel. */
 .hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 90vh;
-  overflow: hidden;
-  background: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: min(calc(100vh - var(--nav-height)), 720px);
+  background: var(--brand);
   color: var(--white);
+}
+
+.hero__media {
+  position: relative;
+  order: 1;
+  overflow: hidden;
 }
 
 .hero__image {
@@ -246,7 +248,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% center;
+  object-position: 53% center;
 }
 
 .hero__video {
@@ -281,26 +283,14 @@
   height: 20px;
 }
 
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--ink) 94%, transparent) 0%,
-    color-mix(in srgb, var(--ink) 84%, transparent) 50%,
-    color-mix(in srgb, var(--ink) 24%, transparent) 100%
-  );
-}
-
-.hero__content {
-  position: relative;
-  padding-block: var(--space-96);
-}
-
-.hero__inner {
+/* Lines up with the left edge of .container on wide screens. */
+.hero__panel {
   display: grid;
+  align-content: center;
+  justify-items: start;
   gap: var(--space-24);
-  max-width: 680px;
+  padding: var(--space-64) var(--space-48) var(--space-64)
+    max(var(--gutter), calc((100vw - var(--container)) / 2));
 }
 
 .hero .eyebrow {
@@ -308,56 +298,46 @@
 }
 
 .hero__text {
-  max-width: 34em;
-  color: var(--on-dark-soft);
   font-size: 1.15rem;
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
+.hero__hours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-16);
-  margin-top: var(--space-8);
+  justify-self: stretch;
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--on-dark-line);
 }
 
-.hero__trust {
+.hero__hours dt {
+  color: color-mix(in srgb, var(--white) 82%, var(--brand));
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.hero__hours dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero__contact {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8) var(--space-24);
-  margin-top: var(--space-24);
-  padding-top: var(--space-24);
-  border-top: 1px solid var(--on-dark-line);
-  color: var(--on-dark-soft);
-  font-size: 0.95rem;
 }
 
-.hero__trust-hours {
-  flex-basis: 100%;
-}
-
-.hero__trust a {
+.hero__contact a {
   color: var(--white);
   font-weight: 500;
 }
 
-.hero__trust a:hover {
+.hero__contact a:hover {
   color: var(--accent-on-dark);
-}
-
-/* Call and WhatsApp need a full-size tap target on touch screens. */
-@media (max-width: 899px) {
-  .hero__trust {
-    align-items: center;
-  }
-
-  .hero__trust a {
-    min-height: 44px;
-    align-items: center;
-  }
-
-  .hero__trust a svg {
-    margin-top: 0;
-  }
 }
 
 .icon-line {
@@ -373,40 +353,39 @@
   margin-top: var(--space-4);
 }
 
-/* Text spans the full width here, so the overlay is even from side to side, and
-   darkest at the top, where the building's sign sits behind the headline. */
-@media (max-width: 1023px) {
-  .hero__image {
-    object-position: 45% center;
+@media (max-width: 899px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
   }
 
-  .hero__overlay {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--ink) 90%, transparent) 0%,
-      color-mix(in srgb, var(--ink) 74%, transparent) 60%,
-      color-mix(in srgb, var(--ink) 82%, transparent) 100%
-    );
-  }
-}
-
-@media (max-width: 767px) {
-  .hero__image {
-    object-position: 52% center;
+  .hero__media {
+    order: 0;
+    height: clamp(220px, 38vh, 440px);
   }
 
-  .hero__content {
-    padding-block: var(--space-64);
+  .hero__panel {
+    gap: var(--space-16);
+    padding: var(--space-24) var(--gutter);
   }
 
-  .hero__actions .btn {
-    flex: 1 1 100%;
+  .hero__panel .btn {
+    width: 100%;
+    min-height: 52px;
   }
-}
 
-@media (max-width: 639px) {
-  .hero__content {
-    padding-block: var(--space-48);
+  .hero__text {
+    font-size: 1rem;
+  }
+
+  .hero__hours {
+    margin-top: 0;
+    padding-top: var(--space-16);
+  }
+
+  /* The action bar already has these. */
+  .hero__contact {
+    display: none;
   }
 }
 
@@ -443,7 +422,7 @@
 }
 
 /* Packages: one row per King, in the colors of the price board at the shop.
-   Below 1200px each row becomes a card. */
+   Below 1200px the price board takes its place. */
 .packages {
   display: grid;
   gap: var(--space-8);
@@ -565,66 +544,159 @@
   font-size: 0.85rem;
 }
 
+/* Price board: pick a vehicle and a package, then ask about it on WhatsApp.
+   Takes the place of the table when its columns no longer fit. */
+.board {
+  display: none;
+}
+
 @media (max-width: 1199px) {
   .packages {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-24);
-  }
-
-  .packages__head {
     display: none;
   }
 
-  .package {
-    grid-template-columns: 1fr;
-    padding: 0 0 var(--space-24);
+  .board {
+    display: grid;
+    gap: var(--space-16);
   }
+}
 
-  .package > :not(.package__name) {
-    margin-inline: var(--space-24);
-  }
+.board fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 
-  .package__name {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: var(--space-16);
-    padding-right: var(--space-24);
-  }
+.board legend {
+  margin-bottom: var(--space-8);
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
 
-  .package__includes {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.board label {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
 
-  .package__prices {
-    grid-column: auto;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-8);
-    margin-bottom: var(--space-16);
-    padding-top: var(--space-16);
-    border-top: 1px solid var(--line);
-  }
+.board input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
 
-  .package__prices div {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
+.board input:focus-visible + span {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
 
-  .package__prices dt {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-    color: var(--ink-soft);
-    font-size: 0.8rem;
-    line-height: 1.25;
-  }
+.board__vehicles {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1.3fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-s);
+  background: var(--neutral);
+}
 
-  .package .btn {
-    font-size: 1rem;
-  }
+.board__vehicles span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 52px;
+  padding: var(--space-4);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.board__vehicles input:checked + span {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.board__packages {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.board__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: var(--space-8) var(--space-16);
+  background: var(--package);
+  color: var(--white);
+}
+
+.board__packages label:first-of-type .board__row {
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+}
+
+.board__packages label:last-of-type .board__row {
+  border-radius: 0 0 var(--radius-s) var(--radius-s);
+}
+
+.board__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+}
+
+.board__mark svg {
+  width: 16px;
+  height: 16px;
+  color: var(--package);
+  opacity: 0;
+}
+
+.board input:checked + .board__row .board__mark {
+  background: var(--white);
+}
+
+.board input:checked + .board__row .board__mark svg {
+  opacity: 1;
+}
+
+.board__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.board__name strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.board__price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.board .btn {
+  min-height: 52px;
 }
 
 @media (max-width: 767px) {
@@ -634,16 +706,9 @@
     margin-bottom: var(--space-32);
   }
 
-  .packages {
-    grid-template-columns: 1fr;
-    gap: var(--space-16);
-  }
-}
-
-@media (max-width: 639px) {
-  .package__includes,
-  .package .btn {
-    font-size: 0.95rem;
+  /* Prices come right after the heading on phones. */
+  .services__intro .photo {
+    display: none;
   }
 }
 
@@ -1284,13 +1349,6 @@
     height: 20px;
   }
 
-  .action-bar__item--main,
-  .action-bar__item--main:hover {
-    flex: 1.4;
-    background: var(--primary);
-    color: var(--white);
-  }
-
   /* Keeps the end of the page and focused elements clear of the bar. */
   .footer {
     padding-bottom: calc(var(--space-32) + 65px);
@@ -1304,7 +1362,6 @@
 /* Phones use a 16px base, so anything set below 1rem would drop under 16px.
    Eyebrows and the comparison table stay smaller: they are labels, not body. */
 @media (max-width: 639px) {
-  .hero__trust,
   .waiting__point p,
   .field label,
   .contact-form__note,
